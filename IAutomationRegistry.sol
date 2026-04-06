@@ -5,6 +5,13 @@ pragma solidity ^0.8.0;
 
 interface IAutomationRegistry {
     /**
+     * @notice Get the forwarder contract assigned to an upkeep
+     * @param id The upkeep ID
+     * @return The forwarder address
+     */
+    function getForwarder(uint256 id) external view returns (address);
+
+    /**
      * @notice Cancel an upkeep. Funds can be withdrawn after a delay.
      * @param id The upkeep ID to cancel
      */
