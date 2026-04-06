@@ -29,4 +29,11 @@ interface IAutomationRegistrar {
      * @return The upkeep ID
      */
     function registerUpkeep(RegistrationParams calldata requestParams) external returns (uint256);
+
+    /**
+     * @notice Get the registrar configuration
+     * @return keeperRegistry The address of the automation registry
+     * @return minLINKJuels The minimum LINK required for registration
+     */
+    function getConfig() external view returns (address keeperRegistry, uint256 minLINKJuels);
 }
