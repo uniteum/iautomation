@@ -23,4 +23,18 @@ interface IAutomationRegistry {
      * @param to The address to send LINK to
      */
     function withdrawFunds(uint256 id, address to) external;
+
+    /**
+     * @notice Add LINK funds to an upkeep
+     * @param id The upkeep ID to fund
+     * @param amount The amount of LINK to add (in juels)
+     */
+    function addFunds(uint256 id, uint96 amount) external;
+
+    /**
+     * @notice Get the LINK balance of an upkeep
+     * @param id The upkeep ID
+     * @return balance The current LINK balance
+     */
+    function getBalance(uint256 id) external view returns (uint96 balance);
 }
